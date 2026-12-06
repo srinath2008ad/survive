@@ -8,7 +8,7 @@ const getManDetails = (man, { WIDTH: screenWidth, HEIGHT: screenHeight }) => {
         width: man.width,
         height: man.height,
         velocity: { up: 0, down: 0, right: 0, left: 0 },
-        intialVelocity: { up: 0.09 * 60 * 60, down: 0.09 * 60 * 60, right: 0.09 * 60 * 60, left: 0.09 * 60 * 60 }
+        intialVelocity: { up: 0.1 * 60 * 60, down: 0.1 * 60 * 60, right: 0.1 * 60 * 60, left: 0.1 * 60 * 60 }
     }
 }
 
@@ -72,9 +72,30 @@ const moveMan = (manDetails, staticFriction, dt) => {
     moveManLeft(manDetails, staticFriction, dt);
 }
 
-function animateman(manToDraw, man, runningMan, frameCount) {
+function animateMan(keyDowns, world, man, runningMan, manDetails) {
+    const { up, down, left, right } = keyDowns
 
-    if (frameCount % 10 === 0) {
+    if (up) {
+        startMovingUp(manDetails);
+    }
+    if (down) {
+        startMovingDown(manDetails);
+    }
+    if (right) {
+        startMovingRight(manDetails);
+    }
+    if (left) {
+        startMovingLeft(manDetails);
+    }
+
+    if (up || down || right || left) {
+        world.manToDraw = simulateRunning(world.manToDraw, man, runningMan, world.frameCount);
+    }
+}
+
+function simulateRunning(manToDraw, man, runningMan, frameCount) {
+
+    if (frameCount % 7 === 0) {
         if (manToDraw === man) {
             return runningMan;
         }
@@ -88,10 +109,7 @@ function animateman(manToDraw, man, runningMan, frameCount) {
 module.exports = {
     getManDetails,
     moveManLeft,
-    startMovingUp,
-    startMovingDown,
-    startMovingRight,
-    startMovingLeft,
+    animateMan,
     moveMan,
-    animateman,
+    simulateRunning,
 }

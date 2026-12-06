@@ -20,13 +20,14 @@ function setup() {
     let manToDraw = man;
     let frameCount = 0
 
-    const staticFriction = { up: 0.09 * 60 * 60, down: 0.09 * 60 * 60, right: 0.09 * 60 * 60, left: 0.09 * 60 * 60 }
+    const staticFriction = { up: 0.1 * 60 * 60, down: 0.1 * 60 * 60, right: 0.1 * 60 * 60, left: 0.1 * 60 * 60 }
 
     return { BGColor, manToDraw, man, runningMan, manDetails, staticFriction, frameCount };
 }
 
 function update(world) {
     const { manDetails, staticFriction, man, runningMan } = world;
+    const dt = r.GetFrameTime();
 
     const keyDowns = {
         up: r.IsKeyDown(r.KEY_UP) || r.IsKeyDown(r.KEY_W),
@@ -34,32 +35,13 @@ function update(world) {
         left: r.IsKeyDown(r.KEY_LEFT) || r.IsKeyDown(r.KEY_A),
         right: r.IsKeyDown(r.KEY_RIGHT) || r.IsKeyDown(r.KEY_D)
     }
-    const { up, down, left, right } = keyDowns
 
-    const dt = r.GetFrameTime();
-
-    if (up) {
-        world.manToDraw = m.animateman(world.manToDraw, man, runningMan, world.frameCount);
-        m.startMovingUp(manDetails);
-    }
-    if (down) {
-        world.manToDraw = m.animateman(world.manToDraw, man, runningMan, world.frameCount);
-        m.startMovingDown(manDetails);
-    }
-    if (right) {
-        world.manToDraw = m.animateman(world.manToDraw, man, runningMan, world.frameCount);
-        m.startMovingRight(manDetails);
-    }
-    if (left) {
-        world.manToDraw = m.animateman(world.manToDraw, man, runningMan, world.frameCount);
-        m.startMovingLeft(manDetails);
-    }
+    m.animateMan(keyDowns, world, man, runningMan, manDetails);
 
     m.moveMan(manDetails, staticFriction, dt);
 
     world.frameCount++;
 }
-
 
 
 

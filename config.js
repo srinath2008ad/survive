@@ -2,7 +2,7 @@ const r = require("raylib");
 
 const window = () => {
     const setup = {
-        screen: { WIDTH: 700, HEIGHT: 500 },
+        screen: { WIDTH: 1000, HEIGHT: 800 },
         log: r.LOG_NONE,
         fps: 60,
         title: "SURVIVE",
