@@ -1,6 +1,6 @@
 const r = require("raylib");
 
-const config = () => {
+const window = () => {
     const setup = {
         screen: { WIDTH: 700, HEIGHT: 500 },
         log: r.LOG_NONE,
@@ -13,6 +13,15 @@ const config = () => {
     };
 };
 
+const getAssets = () => {
+    const man = r.LoadTexture("./assets/man.png");
+
+    return { man }
+}
+
+
+
 module.exports = {
-    config,
+    window,
+    getAssets
 };
