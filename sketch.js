@@ -37,7 +37,6 @@ function update(world) {
     }
 
     m.animateMan(keyDowns, world, man, runningMan, manDetails);
-
     m.moveMan(manDetails, staticFriction, dt);
 
     world.frameCount++;

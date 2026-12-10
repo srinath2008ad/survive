@@ -1,5 +1,3 @@
-const r = require("raylib");
-
 const getManDetails = (man, { WIDTH: screenWidth, HEIGHT: screenHeight }) => {
 
     return {
@@ -72,6 +70,13 @@ const moveMan = (manDetails, staticFriction, dt) => {
     moveManLeft(manDetails, staticFriction, dt);
 }
 
+const requestAnimation = ({ up, down, left, right }, manToDraw, man) => {
+    if (up < 10 && down < 10 && left < 10 && right < 10) {
+        return man;
+    }
+    return manToDraw;
+}
+
 function animateMan(keyDowns, world, man, runningMan, manDetails) {
     const { up, down, left, right } = keyDowns
 
@@ -91,6 +96,8 @@ function animateMan(keyDowns, world, man, runningMan, manDetails) {
     if (up || down || right || left) {
         world.manToDraw = simulateRunning(world.manToDraw, man, runningMan, world.frameCount);
     }
+
+    world.manToDraw = requestAnimation(manDetails.velocity, world.manToDraw, man);
 }
 
 function simulateRunning(manToDraw, man, runningMan, frameCount) {
