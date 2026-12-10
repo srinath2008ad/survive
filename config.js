@@ -14,13 +14,13 @@ const window = () => {
 };
 
 const getAssets = () => {
-    const man = r.LoadTexture("./assets/man.png");
+    const manInRest = r.LoadTexture("./assets/man.png");
     const runningMan = r.LoadTexture("./assets/runningMan.png");
 
     runningMan.width = 85;
     runningMan.height = 136;
 
-    return { man, runningMan }
+    return { manInRest, runningMan }
 }
 
 

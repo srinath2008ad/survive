@@ -6,7 +6,12 @@ const getManDetails = (man, { WIDTH: screenWidth, HEIGHT: screenHeight }) => {
         width: man.width,
         height: man.height,
         velocity: { up: 0, down: 0, right: 0, left: 0 },
-        intialVelocity: { up: 0.1 * 60 * 60, down: 0.1 * 60 * 60, right: 0.1 * 60 * 60, left: 0.1 * 60 * 60 }
+        intialVelocity: {
+            up: 0.1 * 60 * 60,
+            down: 0.1 * 60 * 60,
+            right: 0.1 * 60 * 60,
+            left: 0.1 * 60 * 60
+        }
     }
 }
 
@@ -26,7 +31,8 @@ const startMovingLeft = (man) => {
 }
 
 const moveManLeft = (man, sf, dt) => {
-    man.x -= man.velocity.left * dt
+    man.x = Math.max(0, man.x - man.velocity.left * dt)
+
     man.velocity.left -= sf.left * dt
 
     if (man.velocity.left < 0) {
@@ -35,7 +41,8 @@ const moveManLeft = (man, sf, dt) => {
 }
 
 const moveManRight = (man, sf, dt) => {
-    man.x += man.velocity.right * dt
+    man.x = Math.min(1000 - man.width, man.x + man.velocity.right * dt)
+
     man.velocity.right -= sf.right * dt
 
     if (man.velocity.right < 0) {
@@ -44,7 +51,7 @@ const moveManRight = (man, sf, dt) => {
 }
 
 const moveManUp = (man, sf, dt) => {
-    man.y -= man.velocity.up * dt
+    man.y = Math.max(0, man.y - man.velocity.up * dt)
 
     man.velocity.up -= sf.up * dt
 
@@ -54,7 +61,7 @@ const moveManUp = (man, sf, dt) => {
 }
 
 const moveManDown = (man, sf, dt) => {
-    man.y += man.velocity.down * dt
+    man.y = Math.min(800 - man.height, man.y + man.velocity.down * dt)
 
     man.velocity.down -= sf.down * dt
 

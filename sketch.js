@@ -16,11 +16,16 @@ function setup() {
     r.SetTargetFPS(fps);
 
     const { manInRest, runningMan } = c.getAssets();
-    const manDetails = m.getManDetails(man, screen);
-    let manToDraw = man;
+    const manDetails = m.getManDetails(manInRest, screen);
+    let manToDraw = manInRest;
     let frameCount = 0
 
-    const staticFriction = { up: 0.1 * 60 * 60, down: 0.1 * 60 * 60, right: 0.1 * 60 * 60, left: 0.1 * 60 * 60 }
+    const staticFriction = {
+        up: 0.1 * 60 * 60,
+        down: 0.1 * 60 * 60,
+        right: 0.1 * 60 * 60,
+        left: 0.1 * 60 * 60
+    }
 
     return { BGColor, manToDraw, manInRest, runningMan, manDetails, staticFriction, frameCount };
 }
@@ -41,8 +46,6 @@ function update(world) {
 
     world.frameCount++;
 }
-
-
 
 function draw(world) {
     const { BGColor, manToDraw, manDetails } = world;
