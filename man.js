@@ -70,11 +70,8 @@ const moveMan = (manDetails, staticFriction, dt) => {
     moveManLeft(manDetails, staticFriction, dt);
 }
 
-const requestAnimation = ({ up, down, left, right }, manToDraw, man) => {
-    if (up < 10 && down < 10 && left < 10 && right < 10) {
-        return man;
-    }
-    return manToDraw;
+const hasManStopped = ({ up, down, left, right }) => {
+    return up < 10 && down < 10 && left < 10 && right < 10;
 }
 
 function animateMan(keyDowns, world, man, runningMan, manDetails) {
@@ -97,7 +94,7 @@ function animateMan(keyDowns, world, man, runningMan, manDetails) {
         world.manToDraw = simulateRunning(world.manToDraw, man, runningMan, world.frameCount);
     }
 
-    world.manToDraw = requestAnimation(manDetails.velocity, world.manToDraw, man);
+    world.manToDraw = hasManStopped(manDetails.velocity) ? man : world.manToDraw;
 }
 
 function simulateRunning(manToDraw, man, runningMan, frameCount) {
