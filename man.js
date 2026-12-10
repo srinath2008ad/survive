@@ -74,7 +74,7 @@ const hasManStopped = ({ up, down, left, right }) => {
     return up < 10 && down < 10 && left < 10 && right < 10;
 }
 
-function animateMan(keyDowns, world, man, runningMan, manDetails) {
+function animateMan(keyDowns, world, manInRest, runningMan, manDetails) {
     const { up, down, left, right } = keyDowns
 
     if (up) {
@@ -91,20 +91,20 @@ function animateMan(keyDowns, world, man, runningMan, manDetails) {
     }
 
     if (up || down || right || left) {
-        world.manToDraw = simulateRunning(world.manToDraw, man, runningMan, world.frameCount);
+        world.manToDraw = simulateRunning(world.manToDraw, manInRest, runningMan, world.frameCount);
     }
 
-    world.manToDraw = hasManStopped(manDetails.velocity) ? man : world.manToDraw;
+    world.manToDraw = hasManStopped(manDetails.velocity) ? manInRest : world.manToDraw;
 }
 
-function simulateRunning(manToDraw, man, runningMan, frameCount) {
+function simulateRunning(manToDraw, manInRest, runningMan, frameCount) {
 
     if (frameCount % 7 === 0) {
-        if (manToDraw === man) {
+        if (manToDraw === manInRest) {
             return runningMan;
         }
         else if (manToDraw === runningMan) {
-            return man;
+            return manInRest;
         }
     }
     return manToDraw;

@@ -15,18 +15,18 @@ function setup() {
     r.InitWindow(screen.WIDTH, screen.HEIGHT, title);
     r.SetTargetFPS(fps);
 
-    const { man, runningMan } = c.getAssets();
+    const { manInRest, runningMan } = c.getAssets();
     const manDetails = m.getManDetails(man, screen);
     let manToDraw = man;
     let frameCount = 0
 
     const staticFriction = { up: 0.1 * 60 * 60, down: 0.1 * 60 * 60, right: 0.1 * 60 * 60, left: 0.1 * 60 * 60 }
 
-    return { BGColor, manToDraw, man, runningMan, manDetails, staticFriction, frameCount };
+    return { BGColor, manToDraw, manInRest, runningMan, manDetails, staticFriction, frameCount };
 }
 
 function update(world) {
-    const { manDetails, staticFriction, man, runningMan } = world;
+    const { manDetails, staticFriction, manInRest, runningMan } = world;
     const dt = r.GetFrameTime();
 
     const keyDowns = {
@@ -36,7 +36,7 @@ function update(world) {
         right: r.IsKeyDown(r.KEY_RIGHT) || r.IsKeyDown(r.KEY_D)
     }
 
-    m.animateMan(keyDowns, world, man, runningMan, manDetails);
+    m.animateMan(keyDowns, world, manInRest, runningMan, manDetails);
     m.moveMan(manDetails, staticFriction, dt);
 
     world.frameCount++;
