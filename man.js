@@ -78,10 +78,21 @@ const moveMan = (manDetails, staticFriction, dt) => {
 }
 
 const hasManStopped = ({ up, down, left, right }) => {
-    return up < 10 && down < 10 && left < 10 && right < 10;
+    return up < 360 && down < 360 && left < 360 && right < 360;
 }
 
-function animateMan(keyDowns, world, manInRest, runningMan, manDetails) {
+const getSource = (left, texture) => {
+
+    const defaultSource = { x: 0, y: 0, width: texture.width, height: texture.height }
+
+    if (left) {
+        return { ...defaultSource, width: -texture.width };
+    }
+
+    return defaultSource;
+}
+
+function animateMan(keyDowns, world, manCollection, manDetails) {
     const { up, down, left, right } = keyDowns
 
     if (up) {
@@ -98,23 +109,30 @@ function animateMan(keyDowns, world, manInRest, runningMan, manDetails) {
     }
 
     if (up || down || right || left) {
-        world.manToDraw = simulateRunning(world.manToDraw, manInRest, runningMan, world.frameCount);
+        world.manToDraw.textureIndex = simulateRunning(world.manToDraw.textureIndex, world.frameCount);
+
+        if (left || right) {
+            world.manToDraw.source = getSource(left, manCollection[world.manToDraw.textureIndex]);
+        }
     }
 
-    world.manToDraw = hasManStopped(manDetails.velocity) ? manInRest : world.manToDraw;
+    world.manToDraw.textureIndex = hasManStopped(manDetails.velocity) ? 0 : world.manToDraw.textureIndex;
 }
 
-function simulateRunning(manToDraw, manInRest, runningMan, frameCount) {
+function simulateRunning(textureIndex, frameCount) {
 
-    if (frameCount % 7 === 0) {
-        if (manToDraw === manInRest) {
-            return runningMan;
+    if (frameCount % 6 === 0) {
+        if (textureIndex === 0) {
+            return 1;
         }
-        else if (manToDraw === runningMan) {
-            return manInRest;
+        else if (textureIndex === 1) {
+            return 2;
+        }
+        else if (textureIndex === 2) {
+            return 0;
         }
     }
-    return manToDraw;
+    return textureIndex;
 }
 
 module.exports = {
